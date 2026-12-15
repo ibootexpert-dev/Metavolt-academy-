@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metavolt Maroc — Number One en Formation Hybride & Électrique (Témara)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090d16',
+            slateDark: '#111827',
+            cardDark: '#151f32',
+            hvOrange: '#f97316',
+            hvOrangeDark: '#ea580c',
+            electricCyan: '#06b6d4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Adaptation dynamique de la police selon la direction de la langue */
+    html[dir="ltr"] body {
+      font-family: 'Inter', sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Grille technique subtile en arrière-plan */
+    .tech-grid {
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Effet de lueur haute tension */
+    .glow-orange {
+      box-shadow: 0 0 35px -10px rgba(249, 115, 22, 0.35);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 35px -10px rgba(6, 182, 212, 0.3);
+    }
+
+    /* Animation fluide pour le flux d'énergie SVG */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -36;
+      }
+    }
+    .energy-line {
+      stroke-dasharray: 8 4;
+      animation: dashFlow 1.4s linear infinite;
+    }
+
+    /* Masquer la barre de défilement horizontale sur les filtres mobiles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-hvOrange selection:text-white overflow-x-hidden">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/85 backdrop-blur-xl border-b border-slate-800/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo meta volt -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-hvOrange to-hvOrangeDark flex items-center justify-center shadow-lg shadow-hvOrange/25 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-electricCyan border-2 border-obsidian"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-extrabold tracking-tight text-white leading-none">
+              Metavolt <span class="text-hvOrange">Maroc</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-electricCyan font-semibold mt-1" data-i18n="brand_sub">
+              Témara · EV & Hybrid Academy
+            </span>
+          </div>
+        </a>
+
+        <!-- Liens Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#securite" class="hover:text-hvOrange transition-colors" data-i18n="nav_safety">Sécurité HV</a>
+          <a href="#video-apercu" class="hover:text-hvOrange transition-colors" data-i18n="nav_video">Aperçu Vidéo</a>
+          <a href="#programme" class="hover:text-hvOrange transition-colors" data-i18n="nav_program">Programme (7 Modules)</a>
+          <a href="#parcours" class="hover:text-hvOrange transition-colors" data-i18n="nav_tracks">Parcours & Niveaux</a>
+          <a href="#public" class="hover:text-hvOrange transition-colors" data-i18n="nav_audience">Public Cible</a>
+          <a href="#contact" class="hover:text-hvOrange transition-colors" data-i18n="nav_contact_link">Témara & Contact</a>
+        </nav>
+
+        <!-- Actions à droite : Sélecteur FR / AR + CTA WhatsApp + Menu Mobile -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Bouton Bascule FR / AR -->
+          <div class="flex items-center bg-slateDark border border-slate-700/80 rounded-xl p-1" role="group" aria-label="Language Switcher">
+            <button id="btn-lang-fr" onclick="setLanguage('fr')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-hvOrange text-white shadow">
+              FR
+            </button>
+            <button id="btn-lang-ar" onclick="setLanguage('ar')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">
+              عربي
+            </button>
+          </div>
+
+          <!-- Bouton WhatsApp Direct -->
+          <a href="https://wa.me/212636378494?text=Bonjour%20Metavolt%20Maroc%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20la%20formation%20hybride%20et%20%C3%A9lectrique." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-emerald-600/20">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span dir="ltr">06 36 37 84 94</span>
+          </a>
+
+          <!-- Bouton Menu Mobile -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slateDark border border-slate-700 text-slate-200 hover:text-hvOrange" aria-label="Menu">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Déroulant Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-slateDark/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
+      <a href="#securite" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-hvOrange" data-i18n="nav_safety">Sécurité HV</a>
+      <a href="#video-apercu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-hvOrange" data-i18n="nav_video">Aperçu Vidéo</a>
+      <a href="#programme" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-hvOrange" data-i18n="nav_program">Programme (7 Modules)</a>
+      <a href="#parcours" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-hvOrange" data-i18n="nav_tracks">Parcours & Niveaux</a>
+      <a href="#public" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-hvOrange" data-i18n="nav_audience">Public Cible</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-hvOrange" data-i18n="nav_contact_link">Témara & Contact</a>
+      <div class="pt-2">
+        <a href="https://wa.me/212636378494?text=Bonjour%20Metavolt%20Maroc%2C%20je%20souhaite%20m%27inscrire%20%C3%A0%20la%20formation." target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>WhatsApp · 06 36 37 84 94</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 tech-grid overflow-hidden">
+    <!-- Halo lumineux décoratif -->
+    <div class="absolute top-24 -left-32 w-96 h-96 bg-hvOrange/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 -right-32 w-96 h-96 bg-electricCyan/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Colonne Texte -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Badge Slogan Officiel -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slateDark/95 border border-hvOrange/50 text-hvOrange text-xs sm:text-sm font-bold shadow-lg shadow-hvOrange/10">
+            <span class="w-2.5 h-2.5 rounded-full bg-hvOrange animate-ping"></span>
+            <span data-i18n="hero_badge">Number One au formation hybride et electrique théorique et pratique</span>
+          </div>
+
+          <!-- Titre principal -->
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold text-white leading-[1.18] tracking-tight" data-i18n="hero_title">
+            Metavolt Maroc : Maîtrisez le diagnostic et la maintenance des véhicules électriques et hybrides
+          </h1>
+
+          <!-- Sous-titre -->
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+            Basée à Témara (Av Hassan 1, près de la Gare de Témara), l’académie Metavolt Maroc forme les techniciens, mécaniciens et propriétaires d’ateliers aux technologies Haute Tension (400V–800V) : sécurité, architecture EV/HEV, batteries BMS, onduleurs et diagnostic réel en atelier.
+          </p>
+
+          <!-- Pilule Adresse Rapide -->
+          <div class="inline-flex items-center gap-2.5 text-xs sm:text-sm text-slate-300 bg-slateDark/80 border border-slate-800 px-4 py-2.5 rounded-2xl">
+            <i class="fa-solid fa-location-dot text-hvOrange"></i>
+            <span data-i18n="hero_location">Av Hassan 1, près de Gare Témara (Fin de Av Mohammed 5), Témara</span>
+          </div>
+
+          <!-- Boutons CTA -->
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-1">
+            <a href="#programme" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-hvOrange to-hvOrangeDark hover:brightness-110 text-white font-bold text-sm sm:text-base transition-all shadow-xl shadow-hvOrange/25">
+              <i class="fa-solid fa-layer-group"></i>
+              <span data-i18n="hero_btn_program">Découvrir le programme</span>
+            </a>
+            <a href="#video-apercu" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-slateDark/90 hover:bg-slate-800 border border-electricCyan/50 text-electricCyan font-bold text-sm sm:text-base transition-all">
+              <i class="fa-solid fa-circle-play text-lg"></i>
+              <span data-i18n="hero_btn_video">Voir la vidéo</span>
+            </a>
+            <a href="https://wa.me/212636378494?text=Bonjour%20Metavolt%20Maroc%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20la%20formation%20hybride%20et%20%C3%A9lectrique." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/40 text-white font-bold text-sm sm:text-base transition-all">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+              <span data-i18n="hero_btn_whatsapp">WhatsApp · 06 36 37 84 94</span>
+            </a>
+          </div>
+
+          <!-- 3 Compteurs Clés -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-slate-800/80">
+            <div class="bg-slateDark/60 border border-slate-800 rounded-2xl p-3.5 sm:p-4">
+              <div class="text-xl sm:text-2xl font-extrabold text-hvOrange" data-i18n="stat_1_val">Théorie + Pratique</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1" data-i18n="stat_1_label">Atelier à Témara</div>
+            </div>
+            <div class="bg-slateDark/60 border border-slate-800 rounded-2xl p-3.5 sm:p-4">
+              <div class="text-xl sm:text-2xl font-extrabold text-electricCyan">07 Modules</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1" data-i18n="stat_2_label">Cursus Complet EV/HEV</div>
+            </div>
+            <div class="bg-slateDark/60 border border-slate-800 rounded-2xl p-3.5 sm:p-4">
+              <div class="text-xl sm:text-2xl font-extrabold text-white">400V–800V</div>
+              <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1" data-i18n="stat_3_label">Sécurité Haute Tension</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne Visuel Technique Interactif (Console de Diagnostic HV) -->
+        <div class="lg:col-span-5">
+          <div class="bg-slateDark/90 border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl glow-cyan relative">
+            <!-- En-tête de la console -->
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-mono uppercase tracking-wider text-slate-300">META-VOLT HV DIAGNOSTIC OS</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-hvOrange/15 border border-hvOrange/40 text-hvOrange font-mono text-xs font-bold">
+                HV ACTIVE
+              </span>
+            </div>
+
+            <!-- Schéma SVG Interactif Architecture EV -->
+            <div class="my-5 bg-obsidian/90 rounded-2xl p-4 border border-slate-800/90">
+              <svg viewBox="0 0 400 185" class="w-full h-auto" aria-label="Schéma Haute Tension EV">
+                <!-- Grille de fond SVG -->
+                <defs>
+                  <linearGradient id="hvGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Câbles Haute Tension (Orange) -->
+                <path d="M 95 65 L 165 65" stroke="#f97316" stroke-width="4" fill="none" class="energy-line" />
+                <path d="M 235 65 L 305 65" stroke="#06b6d4" stroke-width="4" fill="none" class="energy-line" />
+                <path d="M 200 95 L 200 132" stroke="#f97316" stroke-width="3" fill="none" class="energy-line" />
+
+                <!-- Bloc 1 : Batterie HV -->
+                <rect x="15" y="35" width="80" height="60" rx="12" fill="#151f32" stroke="#f97316" stroke-width="2" />
+                <text x="55" y="60" fill="#f97316" font-size="11" font-weight="bold" text-anchor="middle">HV BATTERY</text>
+                <text x="55" y="77" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle" id="svg-voltage">398.4 V DC</text>
+
+                <!-- Bloc 2 : Inverter / Onduleur -->
+                <rect x="165" y="35" width="70" height="60" rx="12" fill="#151f32" stroke="#06b6d4" stroke-width="2" />
+                <text x="200" y="60" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">INVERTER</text>
+                <text x="200" y="77" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle">DC → 3~ AC</text>
+
+                <!-- Bloc 3 : Moteur Électrique -->
+                <rect x="305" y="35" width="80" height="60" rx="12" fill="#151f32" stroke="#38bdf8" stroke-width="2" />
+                <text x="345" y="60" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">E-MOTOR</text>
+                <text x="345" y="77" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle" id="svg-temp">54 °C · OK</text>
+
+                <!-- Bloc 4 : OBC & DC-DC -->
+                <rect x="135" y="132" width="130" height="40" rx="10" fill="#151f32" stroke="#64748b" stroke-width="1.5" />
+                <text x="200" y="156" fill="#e2e8f0" font-size="10" font-weight="bold" text-anchor="middle">OBC · BMS · DC-DC 12V</text>
+              </svg>
+            </div>
+
+            <!-- Indicateurs Live Data Interactifs -->
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-obsidian/80 border border-slate-800 rounded-xl p-3">
+                <div class="text-[11px] text-slate-400 font-mono">BMS · SOC</div>
+                <div id="live-soc" class="text-lg font-extrabold text-emerald-400 font-mono mt-0.5">86%</div>
+              </div>
+              <div class="bg-obsidian/80 border border-slate-800 rounded-xl p-3">
+                <div class="text-[11px] text-slate-400 font-mono">SOH HEALTH</div>
+                <div id="live-soh" class="text-lg font-extrabold text-electricCyan font-mono mt-0.5">97.2%</div>
+              </div>
+              <div class="bg-obsidian/80 border border-slate-800 rounded-xl p-3">
+                <div class="text-[11px] text-slate-400 font-mono">ISO RES.</div>
+                <div id="live-iso" class="text-lg font-extrabold text-hvOrange font-mono mt-0.5">540 MΩ</div>
+              </div>
+            </div>
+
+            <!-- Sélecteur de Mode Simulation (EV / HEV / Charge) -->
+            <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-400" data-i18n="sim_label">Mode atelier :</span>
+              <div class="flex gap-1.5">
+                <button onclick="setSimMode('bev')" id="sim-bev" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-hvOrange text-white transition">BEV 400V</button>
+                <button onclick="setSimMode('hv800')" id="sim-hv800" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">800V Fast</button>
+                <button onclick="setSimMode('isolated')" id="sim-isolated" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition" data-i18n="sim_isolated">Consigné 0V</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SECTION SÉCURITÉ HAUTE TENSION ==================== -->
+  <section id="securite" class="py-20 bg-slateDark/40 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hvOrange/15 border border-hvOrange/30 text-hvOrange text-xs font-bold uppercase tracking-wider mb-4">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span data-i18n="safety_tag">Protocole Critique · 400V à 800V DC</span>
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="safety_title">
+          La Sécurité Haute Tension avant toute intervention
+        </h2>
+        <p class="text-slate-400 mt-4 text-sm sm:text-base leading-relaxed" data-i18n="safety_desc">
+          Les câbles orange véhiculent des tensions mortelles. Chez meta volt, chaque stagiaire maîtrise la procédure stricte de mise hors tension avant d’approcher un composant électrique.
+        </p>
+      </div>
+
+      <!-- 3 Étapes Critiques Interactives -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Étape 01 -->
+        <div class="group bg-cardDark border border-slate-800 hover:border-hvOrange/60 rounded-3xl p-7 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 rounded-2xl bg-hvOrange/15 text-hvOrange font-mono font-extrabold text-lg flex items-center justify-center border border-hvOrange/30">
+              01
+            </span>
+            <i class="fa-solid fa-plug-circle-xmark text-2xl text-slate-600 group-hover:text-hvOrange transition-colors"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2.5" data-i18n="step1_title">Isoler & Consigner</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4" data-i18n="step1_desc">
+            Balisage de la zone de travail, port des EPI isolants (gants classe 0 / 1000V, écran facial) et retrait méthodique du Service Plug (coupe-circuit batterie).
+          </p>
+          <div class="text-xs font-mono text-hvOrange bg-obsidian/70 px-3 py-2 rounded-xl border border-slate-800">
+            PPE · Service Plug · Lockout/Tagout
+          </div>
+        </div>
+
+        <!-- Étape 02 -->
+        <div class="group bg-cardDark border border-slate-800 hover:border-electricCyan/60 rounded-3xl p-7 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 rounded-2xl bg-electricCyan/15 text-electricCyan font-mono font-extrabold text-lg flex items-center justify-center border border-electricCyan/30">
+              02
+            </span>
+            <i class="fa-solid fa-gauge-high text-2xl text-slate-600 group-hover:text-electricCyan transition-colors"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2.5" data-i18n="step2_title">Mesurer & Vérifier (VAT)</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4" data-i18n="step2_desc">
+            Attente de décharge des condensateurs de l’onduleur et Vérification d’Absence de Tension (VAT) à l’aide d’un multimètre certifié CAT III / CAT IV 1000V.
+          </p>
+          <div class="text-xs font-mono text-electricCyan bg-obsidian/70 px-3 py-2 rounded-xl border border-slate-800">
+            VAT · CAT III 1000V · 0.0 V Confirmé
+          </div>
+        </div>
+
+        <!-- Étape 03 -->
+        <div class="group bg-cardDark border border-slate-800 hover:border-emerald-500/60 rounded-3xl p-7 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 font-mono font-extrabold text-lg flex items-center justify-center border border-emerald-500/30">
+              03
+            </span>
+            <i class="fa-solid fa-shield-halved text-2xl text-slate-600 group-hover:text-emerald-400 transition-colors"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2.5" data-i18n="step3_title">Intervenir & Contrôler</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4" data-i18n="step3_desc">
+            Diagnostic avec outillage isolé, contrôle de la résistance d’isolement au mégohmmètre avant remise sous tension et validation sans défaut DTC.
+          </p>
+          <div class="text-xs font-mono text-emerald-400 bg-obsidian/70 px-3 py-2 rounded-xl border border-slate-800">
+            Outils Isolés · Mégohmmètre · Test Final
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 text-center">
+        <a href="#video-apercu" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cardDark hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-bold text-electricCyan transition">
+          <i class="fa-solid fa-film"></i>
+          <span data-i18n="hero_btn_video">Voir la vidéo</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2B. SECTION APERÇU VIDÉO DE LA FORMATION ==================== -->
+  <section id="video-apercu" class="py-20 bg-obsidian relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] bg-hvOrange/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electricCyan/15 border border-electricCyan/35 text-electricCyan text-xs font-bold uppercase tracking-wider mb-4">
+          <i class="fa-solid fa-video"></i>
+          <span data-i18n="video_tag">Immersion Théorique & Atelier · 00:36</span>
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="video_title">
+          Aperçu Vidéo de la Formation
+        </h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed" data-i18n="video_desc">
+          Découvrez nos séances sur tableau interactif (BMS, schémas, signaux) et nos manipulations pratiques en atelier sur packs batteries haute tension ouverts, câbles orange et composants hybrides/électriques.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Colonne Lecteur Vidéo HTML5 -->
+        <div class="lg:col-span-7">
+          <div class="bg-cardDark border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-2xl">
+            <div class="relative rounded-2xl overflow-hidden bg-slateDark border border-slate-800 aspect-[9/14] sm:aspect-video max-h-[540px] mx-auto flex items-center justify-center">
+              <video id="metavolt-video-player" class="w-full h-full object-contain bg-obsidian" controls playsinline preload="metadata" src="video_1.mov">
+                <source src="video_1.mov" type="video/quicktime" />
+                <source src="video_1.mov" type="video/mp4" />
+              </video>
+
+              <!-- Overlay de démarrage propre (sans poster externe) -->
+              <div id="video-start-overlay" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center transition-opacity">
+                <button type="button" onclick="startMetavoltVideo()" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-hvOrange to-hvOrangeDark hover:scale-105 text-white flex items-center justify-center shadow-xl shadow-hvOrange/35 transition-transform mb-4" aria-label="Lire la vidéo">
+                  <i class="fa-solid fa-play text-2xl sm:text-3xl ms-1"></i>
+                </button>
+                <div class="text-base sm:text-lg font-extrabold text-white">Metavolt Maroc — video_1.mov</div>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-md" data-i18n="video_overlay_sub">
+                  Séance théorique sur schémas/BMS & pratique en atelier sur batterie HV et composants EV/Hybride (00:36).
+                </p>
+              </div>
+            </div>
+
+            <!-- Barre utilitaire sous le lecteur : Fichier local optionnel + statut -->
+            <div class="mt-4 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-electricCyan"></i>
+                <span id="video-source-label" data-i18n="video_src_default">Source : video_1.mov (dossier local)</span>
+              </div>
+
+              <label class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer transition shrink-0">
+                <i class="fa-solid fa-folder-open text-hvOrange"></i>
+                <span data-i18n="video_pick_btn">Charger un fichier vidéo local</span>
+                <input id="local-video-input" type="file" accept="video/*,.mov,.mp4" onchange="handleLocalVideoFile(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne Chapitres / Moments Clés -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-cardDark border border-slate-800 rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-white" data-i18n="video_chapters_title">Moments Clés de la Vidéo</h3>
+              <span class="text-xs font-mono text-hvOrange bg-hvOrange/10 border border-hvOrange/30 px-2.5 py-1 rounded-lg">00:36</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400" data-i18n="video_chapters_desc">
+              Cliquez sur une séquence pour accéder directement au passage correspondant dans la vidéo :
+            </p>
+
+            <!-- Pill 1 : Tableau théorique -->
+            <button type="button" onclick="seekVideoTo(0)" class="w-full text-start p-4 rounded-2xl bg-obsidian/80 hover:bg-slate-800/90 border border-slate-800 hover:border-electricCyan/50 transition group">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-electricCyan bg-electricCyan/10 px-2.5 py-0.5 rounded-md">
+                  <i class="fa-solid fa-chalkboard-user text-[10px]"></i> 00:00
+                </span>
+                <i class="fa-solid fa-play text-xs text-slate-500 group-hover:text-electricCyan transition"></i>
+              </div>
+              <div class="text-sm font-bold text-white" data-i18n="chap1_title">Séance Théorique au Tableau</div>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed" data-i18n="chap1_desc">
+                Explications sur tableau interactif : architecture BMS, schémas électriques, signaux et logique de fonctionnement.
+              </p>
+            </button>
+
+            <!-- Pill 2 : Pratique en atelier sur pack batterie HV -->
+            <button type="button" onclick="seekVideoTo(6)" class="w-full text-start p-4 rounded-2xl bg-obsidian/80 hover:bg-slate-800/90 border border-slate-800 hover:border-hvOrange/50 transition group">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-hvOrange bg-hvOrange/10 px-2.5 py-0.5 rounded-md">
+                  <i class="fa-solid fa-car-battery text-[10px]"></i> 00:06
+                </span>
+                <i class="fa-solid fa-play text-xs text-slate-500 group-hover:text-hvOrange transition"></i>
+              </div>
+              <div class="text-sm font-bold text-white" data-i18n="chap2_title">Atelier Pratique · Batterie HV & Câbles Orange</div>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed" data-i18n="chap2_desc">
+                Observation et manipulation encadrée sur pack batterie haute tension ouvert, connecteurs orange et composants hybrides/électriques.
+              </p>
+            </button>
+
+            <!-- Pill 3 : Analyse & Signaux -->
+            <button type="button" onclick="seekVideoTo(26)" class="w-full text-start p-4 rounded-2xl bg-obsidian/80 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/50 transition group">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md">
+                  <i class="fa-solid fa-wave-square text-[10px]"></i> 00:26
+                </span>
+                <i class="fa-solid fa-play text-xs text-slate-500 group-hover:text-emerald-400 transition"></i>
+              </div>
+              <div class="text-sm font-bold text-white" data-i18n="chap3_title">Schémas, Signaux & Diagnostic</div>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed" data-i18n="chap3_desc">
+                Lecture des formes d’onde, schémas de commande et mise en pratique des notions vues en cours.
+              </p>
+            </button>
+
+            <div class="pt-2">
+              <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-hvOrange to-hvOrangeDark hover:brightness-110 text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-hvOrange/20">
+                <i class="fa-solid fa-user-plus"></i>
+                <span data-i18n="video_cta_enroll">Réserver sa place à Témara</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. TERMINOLOGIE TRILINGUE (AR / FR / EN) ==================== -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-electricCyan font-mono text-xs font-bold uppercase tracking-widest" data-i18n="term_tag">
+            Pédagogie Adaptée au Terrain
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="term_title">
+            Explication claire + Terminologie Trilingue
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl" data-i18n="term_desc">
+          Nous expliquons la physique et la pratique de manière accessible tout en vous familiarisant avec les termes exacts affichés sur les valises de diagnostic et schémas constructeurs.
+        </p>
+      </div>
+
+      <!-- 4 Cartes Terminologie -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Carte 1 -->
+        <div class="bg-cardDark border border-slate-800 rounded-2xl p-6 hover:border-hvOrange/50 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-hvOrange/15 text-hvOrange flex items-center justify-center mb-4">
+            <i class="fa-solid fa-car-battery"></i>
+          </div>
+          <div class="space-y-2">
+            <div class="text-base font-bold text-white">Batterie Haute Tension</div>
+            <div class="text-xs font-mono text-electricCyan">High-Voltage Battery (HV Pack)</div>
+            <div class="text-sm font-arabic font-bold text-hvOrange pt-1" dir="rtl">البطارية عالية الجهد</div>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/80" data-i18n="term_c1">
+            Assemblage de cellules et modules lithium-ion fournissant l’énergie de traction (400V–800V).
+          </p>
+        </div>
+
+        <!-- Carte 2 -->
+        <div class="bg-cardDark border border-slate-800 rounded-2xl p-6 hover:border-hvOrange/50 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-electricCyan/15 text-electricCyan flex items-center justify-center mb-4">
+            <i class="fa-solid fa-wave-square"></i>
+          </div>
+          <div class="space-y-2">
+            <div class="text-base font-bold text-white">Onduleur de Traction</div>
+            <div class="text-xs font-mono text-electricCyan">Inverter (DC / 3-Phase AC)</div>
+            <div class="text-sm font-arabic font-bold text-hvOrange pt-1" dir="rtl">العاكس الكهربائي</div>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/80" data-i18n="term_c2">
+            Convertit le courant continu de la batterie en courant alternatif triphasé pour piloter le moteur.
+          </p>
+        </div>
+
+        <!-- Carte 3 -->
+        <div class="bg-cardDark border border-slate-800 rounded-2xl p-6 hover:border-hvOrange/50 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-hvOrange/15 text-hvOrange flex items-center justify-center mb-4">
+            <i class="fa-solid fa-charging-station"></i>
+          </div>
+          <div class="space-y-2">
+            <div class="text-base font-bold text-white">Chargeur Embarqué</div>
+            <div class="text-xs font-mono text-electricCyan">On-Board Charger (OBC)</div>
+            <div class="text-sm font-arabic font-bold text-hvOrange pt-1" dir="rtl">الشاحن المدمج في السيارة</div>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/80" data-i18n="term_c3">
+            Transforme le courant alternatif du réseau domestique ou borne AC en courant continu pour la batterie.
+          </p>
+        </div>
+
+        <!-- Carte 4 -->
+        <div class="bg-cardDark border border-slate-800 rounded-2xl p-6 hover:border-hvOrange/50 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-electricCyan/15 text-electricCyan flex items-center justify-center mb-4">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div class="space-y-2">
+            <div class="text-base font-bold text-white">Gestion de Batterie</div>
+            <div class="text-xs font-mono text-electricCyan">Battery Management System (BMS)</div>
+            <div class="text-sm font-arabic font-bold text-hvOrange pt-1" dir="rtl">نظام إدارة البطارية الذكي</div>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/80" data-i18n="term_c4">
+            Surveille chaque cellule (tension, température), calcule le SOC/SOH et gère l’équilibrage.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SECTION PROGRAMME (#programme) — 7 MODULES ==================== -->
+  <section id="programme" class="py-20 bg-slateDark/40 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-hvOrange font-mono text-xs font-bold uppercase tracking-widest" data-i18n="prog_tag">
+          Curriculum Complet · 07 Modules Structurés
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="prog_title">
+          Programme de Formation meta volt
+        </h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="prog_desc">
+          Un cursus progressif couvrant l’intégralité de la chaîne de traction électrique et hybride, de la consignation jusqu’au diagnostic complexe.
+        </p>
+      </div>
+
+      <!-- Barre de Filtre Rapide -->
+      <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8">
+        <button onclick="filterModules('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-hvOrange text-white whitespace-nowrap transition">
+          <span data-i18n="filter_all">Tous les modules (07)</span>
+        </button>
+        <button onclick="filterModules('core')" data-filter="core" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slateDark border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">
+          <span data-i18n="filter_core">Sécurité & Architecture (01–02)</span>
+        </button>
+        <button onclick="filterModules('power')" data-filter="power" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slateDark border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">
+          <span data-i18n="filter_power">Batterie, Charge & Moteur (03–05)</span>
+        </button>
+        <button onclick="filterModules('diag')" data-filter="diag" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slateDark border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">
+          <span data-i18n="filter_diag">Thermique & Diagnostic (06–07)</span>
+        </button>
+      </div>
+
+      <!-- Liste des 7 Modules (Accordéons Interactifs) -->
+      <div id="modules-container" class="space-y-4 max-w-4xl mx-auto">
+        <!-- Injecté dynamiquement via JS pour supporter FR / AR instantanément -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PARCOURS & NIVEAUX (#parcours) ==================== -->
+  <section id="parcours" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-electricCyan font-mono text-xs font-bold uppercase tracking-widest" data-i18n="tracks_tag">
+          Progression Pédagogique
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="tracks_title">
+          Deux Niveaux Complémentaires
+        </h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="tracks_desc">
+          Un parcours structuré pour bâtir des bases solides avant de passer aux tests approfondis sur véhicules et composants réels.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- NIVEAU 1 : FONDAMENTAL -->
+        <div class="relative bg-cardDark border-2 border-hvOrange/70 rounded-3xl p-7 sm:p-9 shadow-2xl glow-orange flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="px-3.5 py-1.5 rounded-full bg-hvOrange text-white text-xs font-extrabold uppercase tracking-wider" data-i18n="lvl1_badge">
+                Niveau 1 · Prérequis Obligatoire
+              </span>
+              <span class="text-xs font-mono text-hvOrange bg-hvOrange/10 border border-hvOrange/30 px-3 py-1 rounded-lg" data-i18n="lvl1_schedule">
+                4 Dimanches · 14h30 – 17h30
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-white mb-3" data-i18n="lvl1_title">
+              Fondamentaux EV & Hybride (4 Séances Intensives)
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6" data-i18n="lvl1_desc">
+              Conçu pour maîtriser les lois électriques appliquées, la sécurité haute tension et le fonctionnement global des systèmes avant toute intervention avancée.
+            </p>
+
+            <!-- Les 4 Séances -->
+            <div class="space-y-3 mb-8">
+              <div class="flex items-start gap-3 bg-obsidian/70 p-3.5 rounded-2xl border border-slate-800">
+                <span class="text-xs font-mono font-bold text-hvOrange mt-0.5">S1</span>
+                <span class="text-sm text-slate-200" data-i18n="lvl1_s1">Bases des batteries haute tension & règles de sécurité / consignation.</span>
+              </div>
+              <div class="flex items-start gap-3 bg-obsidian/70 p-3.5 rounded-2xl border border-slate-800">
+                <span class="text-xs font-mono font-bold text-hvOrange mt-0.5">S2</span>
+                <span class="text-sm text-slate-200" data-i18n="lvl1_s2">Architecture comparée : Onduleurs véhicules électriques (BEV) vs Hybrides (HEV/PHEV).</span>
+              </div>
+              <div class="flex items-start gap-3 bg-obsidian/70 p-3.5 rounded-2xl border border-slate-800">
+                <span class="text-xs font-mono font-bold text-hvOrange mt-0.5">S3</span>
+                <span class="text-sm text-slate-200" data-i18n="lvl1_s3">Électricité triphasée appliquée, moteurs synchrones/asynchrones et capteur Resolver.</span>
+              </div>
+              <div class="flex items-start gap-3 bg-obsidian/70 p-3.5 rounded-2xl border border-slate-800">
+                <span class="text-xs font-mono font-bold text-hvOrange mt-0.5">S4</span>
+                <span class="text-sm text-slate-200" data-i18n="lvl1_s4">Initiation au diagnostic : lecture DTC, Live Data et contrôle d’isolement.</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" onclick="selectLevelInForm('Niveau 1 - Fondamental (Dimanche)')" class="w-full py-4 rounded-2xl bg-hvOrange hover:bg-hvOrangeDark text-white font-bold text-center text-sm sm:text-base transition-all shadow-lg shadow-hvOrange/20" data-i18n="lvl1_cta">
+            Réserver ma place au Niveau 1
+          </a>
+        </div>
+
+        <!-- NIVEAU 2 : AVANCÉ & PRATIQUE -->
+        <div class="bg-cardDark border border-slate-800 hover:border-electricCyan/60 rounded-3xl p-7 sm:p-9 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="px-3.5 py-1.5 rounded-full bg-electricCyan/15 border border-electricCyan/40 text-electricCyan text-xs font-extrabold uppercase tracking-wider" data-i18n="lvl2_badge">
+                Niveau 2 · Pratique Atelier Témara
+              </span>
+              <span class="text-xs font-mono text-slate-400 bg-obsidian px-3 py-1 rounded-lg border border-slate-800" data-i18n="lvl2_schedule">
+                Pratique & Études de Cas Réels
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-white mb-3" data-i18n="lvl2_title">
+              Diagnostic Avancé & Pratique sur Véhicules à Témara
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6" data-i18n="lvl2_desc">
+              Destiné aux techniciens ayant validé le Niveau 1. Plongez dans l’analyse approfondie des packs batteries, de l’électronique de puissance et des pannes complexes.
+            </p>
+
+            <div class="space-y-3 mb-8">
+              <div class="flex items-start gap-3 bg-obsidian/70 p-3.5 rounded-2xl border border-slate-800">
+                <i class="fa-solid fa-check text-electricCyan mt-1 text-xs"></i>
+                <span class="text-sm text-slate-200" data-i18n="lvl2_p1">Analyse approfondie des données BMS, déséquilibre de cellules et diagnostic SOH.</span>
+              </div>
+              <div class="flex items-start gap-3 bg-obsidian/70 p-3.5 rounded-2xl border border-slate-800">
+                <i class="fa-solid fa-check text-electricCyan mt-1 text-xs"></i>
+                <span class="text-sm text-slate-200" data-i18n="lvl2_p2">Tests pratiques au mégohmmètre et à l’oscilloscope (signaux IGBT, Resolver, bus CAN).</span>
+              </div>
+              <div class="flex items-start gap-3 bg-obsidian/70 p-3.5 rounded-2xl border border-slate-800">
+                <i class="fa-solid fa-check text-electricCyan mt-1 text-xs"></i>
+                <span class="text-sm text-slate-200" data-i18n="lvl2_p3">Diagnostic des défauts de charge AC/DC (OBC, pilote CP/PP, contacteurs HV).</span>
+              </div>
+              <div class="flex items-start gap-3 bg-obsidian/70 p-3.5 rounded-2xl border border-slate-800">
+                <i class="fa-solid fa-check text-electricCyan mt-1 text-xs"></i>
+                <span class="text-sm text-slate-200" data-i18n="lvl2_p4">Résolution de pannes réelles sur schémas constructeurs et mise en situation atelier.</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" onclick="selectLevelInForm('Niveau 2 - Avancé & Pratique')" class="w-full py-4 rounded-2xl bg-slate-800 hover:bg-electricCyan hover:text-obsidian text-white font-bold text-center text-sm sm:text-base transition-all border border-slate-700" data-i18n="lvl2_cta">
+            Demander le programme Niveau 2
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. PUBLIC CIBLE ==================== -->
+  <section id="public" class="py-20 bg-slateDark/40 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-hvOrange font-mono text-xs font-bold uppercase tracking-widest" data-i18n="aud_tag">
+          À Qui S’adresse Cette Formation ?
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="aud_title">
+          Préparez votre atelier à la transition électrique
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Profil 1 -->
+        <div class="bg-cardDark border border-slate-800 rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-hvOrange/15 text-hvOrange flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-wrench"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2.5" data-i18n="aud1_title">Mécaniciens & Propriétaires d’Ateliers</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="aud1_desc">
+            Développez une nouvelle activité à forte valeur ajoutée dans votre garage et intervenez en toute sécurité sur le parc hybride et électrique en pleine croissance.
+          </p>
+        </div>
+
+        <!-- Profil 2 -->
+        <div class="bg-cardDark border border-slate-800 rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-electricCyan/15 text-electricCyan flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2.5" data-i18n="aud2_title">Électriciens & Diagnostiqueurs Auto</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="aud2_desc">
+            Passez du 12V/24V traditionnel aux architectures 400V–800V et maîtrisez l’interprétation des paramètres BMS, onduleurs et réseaux multiplexés EV.
+          </p>
+        </div>
+
+        <!-- Profil 3 -->
+        <div class="bg-cardDark border border-slate-800 rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2.5" data-i18n="aud3_title">Étudiants & Jeunes Diplômés</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="aud3_desc">
+            Acquérez des compétences pratiques immédiatement recherchées par les concessions automobiles, centres de maintenance et flottes électriques.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FAQ INTERACTIVE ==================== -->
+  <section id="faq" class="py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-electricCyan font-mono text-xs font-bold uppercase tracking-widest">FAQ</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="faq_title">
+          Questions Fréquentes
+  <!-- ==================== 8. CONTACT, ADRESSE TÉMARA & PRÉ-INSCRIPTION (#contact) ==================== -->
+  <section id="contact" class="py-20 bg-slateDark/60 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Infos Contact & Adresse Metavolt Maroc -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hvOrange/15 border border-hvOrange/30 text-hvOrange text-xs font-bold uppercase tracking-wider" data-i18n="contact_tag">
+            Inscriptions Ouvertes · Metavolt Maroc
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight" data-i18n="contact_title">
+            Rejoignez la prochaine session à Témara
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="contact_desc">
+            Contactez-nous directement sur WhatsApp ou remplissez la fiche de pré-inscription pour réserver votre place au centre de formation Metavolt Maroc.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <!-- Carte WhatsApp & Téléphone -->
+            <a href="https://wa.me/212636378494?text=Bonjour%20Metavolt%20Maroc%2C%20je%20souhaite%20m%27inscrire%20%C3%A0%20la%20formation." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-cardDark border border-emerald-500/40 hover:border-emerald-400 p-4 rounded-2xl transition group">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <div class="text-xs text-emerald-400 font-semibold" data-i18n="contact_wa_label">WhatsApp & Téléphone Direct (Cliquez pour écrire)</div>
+                <div class="text-base sm:text-lg font-extrabold text-white font-mono mt-0.5" dir="ltr">06 36 37 84 94</div>
+              </div>
+            </a>
+
+            <!-- Carte Adresse Exacte Témara -->
+            <div class="flex items-start gap-4 bg-cardDark border border-slate-800 p-4 rounded-2xl">
+              <div class="w-12 h-12 rounded-xl bg-hvOrange/15 text-hvOrange flex items-center justify-center text-xl shrink-0 mt-0.5">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 font-semibold" data-i18n="contact_loc_label">Adresse du Centre Metavolt Maroc</div>
+                <div class="text-sm sm:text-base font-bold text-white mt-0.5 leading-snug" data-i18n="contact_loc_val">
+                  Av Hassan 1, près de la Gare de Témara (Fin de Av Mohammed 5), Témara
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Gare+de+Temara+Avenue+Hassan+1+Temara" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-electricCyan hover:underline font-semibold mt-2">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                  <span data-i18n="contact_map_btn">Voir l’itinéraire sur Google Maps</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Carte Attestation & Slogan -->
+            <div class="flex items-center gap-4 bg-cardDark border border-slate-800 p-4 rounded-2xl">
+              <div class="w-12 h-12 rounded-xl bg-electricCyan/15 text-electricCyan flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 font-semibold" data-i18n="contact_cert_label">Excellence Pédagogique</div>
+                <div class="text-sm sm:text-base font-bold text-white mt-0.5" data-i18n="contact_cert_val">Number One en formation hybride & électrique (Théorique & Pratique)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire Interactif -->
+        <div class="lg:col-span-7">
+          <form id="registration-form" onsubmit="handleFormSubmit(event)" class="bg-cardDark border border-slate-800 rounded-3xl p-6 sm:p-9 shadow-2xl space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Nom Complet -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2" data-i18n="form_name_lbl">Nom & Prénom *</label>
+                <input type="text" id="input-name" required placeholder="Ex: Youssef Alami" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-hvOrange transition" />
+              </div>
+
+              <!-- Téléphone / WhatsApp -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2" data-i18n="form_phone_lbl">Téléphone / WhatsApp *</label>
+                <input type="tel" id="input-phone" required dir="ltr" placeholder="06 XX XX XX XX" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-hvOrange transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Ville -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2" data-i18n="form_city_lbl">Ville *</label>
+                <input type="text" id="input-city" required placeholder="Ex: Casablanca, Rabat, Tanger..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-hvOrange transition" />
+              </div>
+
+              <!-- Profil -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2" data-i18n="form_profile_lbl">Votre Profil *</label>
+                <select id="input-profile" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-hvOrange transition">
+                  <option value="Mécanicien / Technicien Auto" data-i18n="opt_mech">Mécanicien / Technicien Auto</option>
+                  <option value="Propriétaire de Garage / Atelier" data-i18n="opt_owner">Propriétaire de Garage / Atelier</option>
+                  <option value="Électricien Automobile" data-i18n="opt_elec">Électricien Automobile</option>
+                  <option value="Étudiant / Jeune Diplômé" data-i18n="opt_student">Étudiant / Jeune Diplômé</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Niveau souhaité -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2" data-i18n="form_level_lbl">Parcours Souhaité *</label>
+              <select id="input-level" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-hvOrange transition">
+                <option value="Niveau 1 - Fondamental (Dimanche)" data-i18n="opt_lvl1">Niveau 1 — Fondamental (4 Séances le Dimanche)</option>
+                <option value="Niveau 2 - Avancé & Pratique" data-i18n="opt_lvl2">Niveau 2 — Diagnostic Avancé & Pratique Atelier</option>
+                <option value="Pack Complet (Niveau 1 + Niveau 2)" data-i18n="opt_pack">Pack Complet (Niveau 1 + Niveau 2)</option>
+              </select>
+            </div>
+
+            <!-- Bouton Soumission -->
+            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-hvOrange to-hvOrangeDark hover:brightness-110 text-white font-extrabold text-sm sm:text-base transition-all shadow-xl shadow-hvOrange/25 flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span data-i18n="form_submit">Générer ma demande d’inscription</span>
+            </button>
+
+            <!-- Zone de Confirmation & Message Prêt à Copier / Envoyer sur WhatsApp -->
+            <div id="form-feedback" class="hidden bg-obsidian border border-emerald-500/40 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center gap-2.5 text-emerald-400 font-bold text-sm">
+                <i class="fa-solid fa-circle-check text-lg"></i>
+                <span data-i18n="fb_title">Votre fiche de pré-inscription est prête !</span>
+              </div>
+              <pre id="generated-message" class="text-xs text-slate-300 bg-slateDark p-3.5 rounded-xl border border-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center gap-2 transition">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  <span data-i18n="fb_wa_btn">Envoyer directement via WhatsApp</span>
+                </a>
+                <button type="button" onclick="copyGeneratedMessage()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                  <i class="fa-regular fa-copy"></i>
+                  <span id="copy-btn-text" data-i18n="fb_copy_btn">Copier le message</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-slate-800/90 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800/80">
+        <!-- Logo & Adresse -->
+        <div class="flex items-center gap-3.5 text-center sm:text-start">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-hvOrange to-hvOrangeDark flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-bolt text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="text-lg font-extrabold text-white">Metavolt <span class="text-hvOrange">Maroc</span></div>
+            <div class="text-xs text-slate-300 font-medium" data-i18n="footer_tagline">Number One au formation hybride et electrique théorique et pratique</div>
+            <div class="text-xs text-slate-400 mt-1" data-i18n="footer_address">Av Hassan 1, près de Gare Témara (Fin de Av Mohammed 5) · WhatsApp : 06 36 37 84 94</div>
+          </div>
+        </div>
+
+        <!-- Liens Rapides -->
+        <div class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm text-slate-400">
+          <a href="#securite" class="hover:text-white transition" data-i18n="nav_safety">Sécurité HV</a>
+          <a href="#programme" class="hover:text-white transition" data-i18n="nav_program">Programme</a>
+          <a href="#parcours" class="hover:text-white transition" data-i18n="nav_tracks">Niveaux</a>
+          <a href="#faq" class="hover:text-white transition" data-i18n="nav_faq">FAQ</a>
+          <a href="https://wa.me/212636378494" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>© 2026 <span class="text-slate-300 font-semibold">Metavolt Maroc</span>. <span data-i18n="footer_rights">Tous droits réservés.</span></div>
+        <div class="font-mono text-slate-500">TÉMARA · MAROC · 400V–800V EV & HYBRID ACADEMY</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT BILINGUE & INTERACTIVITÉ ==================== -->
+  <script>
+    // État global de la langue ('fr' par défaut)
+    let currentLang = 'fr';
+    let currentFilter = 'all';
+    let openModuleIndex = 0; // Premier module ouvert par défaut
+
+    // Dictionnaire complet FR / AR avec toutes les données Metavolt Maroc
+    const translations = {
+      fr: {
+        brand_sub: "Témara · EV & Hybrid Academy",
+        nav_safety: "Sécurité HV",
+        nav_video: "Aperçu Vidéo",
+        nav_program: "Programme (7 Modules)",
+        nav_tracks: "Parcours & Niveaux",
+        nav_audience: "Public Cible",
+        nav_contact_link: "Témara & Contact",
+        nav_faq: "FAQ",
+        nav_cta: "Inscription / WhatsApp",
+        hero_badge: "Number One au formation hybride et electrique théorique et pratique",
+        hero_title: "Metavolt Maroc : Maîtrisez le diagnostic et la maintenance des véhicules électriques et hybrides",
+        hero_subtitle: "Basée à Témara (Av Hassan 1, près de la Gare de Témara), l’académie Metavolt Maroc forme les techniciens, mécaniciens et propriétaires d’ateliers aux technologies Haute Tension (400V–800V) : sécurité, architecture EV/HEV, batteries BMS, onduleurs et diagnostic réel en atelier.",
+        hero_location: "Av Hassan 1, près de Gare Témara (Fin de Av Mohammed 5), Témara",
+        hero_btn_program: "Découvrir le programme",
+        hero_btn_video: "Voir la vidéo",
+        hero_btn_whatsapp: "WhatsApp · 06 36 37 84 94",
+        stat_1_val: "Théorie + Pratique",
+        stat_1_label: "Atelier à Témara",
+        stat_2_label: "Cursus Complet EV/HEV",
+        stat_3_label: "Sécurité Haute Tension",
+        video_tag: "Immersion Théorique & Atelier · 00:36",
+        video_title: "Aperçu Vidéo de la Formation",
+        video_desc: "Découvrez nos séances sur tableau interactif (BMS, schémas, signaux) et nos manipulations pratiques en atelier sur packs batteries haute tension ouverts, câbles orange et composants hybrides/électriques.",
+        video_overlay_sub: "Séance théorique sur schémas/BMS & pratique en atelier sur batterie HV et composants EV/Hybride (00:36).",
+        video_src_default: "Source : video_1.mov (dossier local)",
+        video_pick_btn: "Charger un fichier vidéo local",
+        video_chapters_title: "Moments Clés de la Vidéo",
+        video_chapters_desc: "Cliquez sur une séquence pour accéder directement au passage correspondant dans la vidéo :",
+        chap1_title: "Séance Théorique au Tableau",
+        chap1_desc: "Explications sur tableau interactif : architecture BMS, schémas électriques, signaux et logique de fonctionnement.",
+        chap2_title: "Atelier Pratique · Batterie HV & Câbles Orange",
+        chap2_desc: "Observation et manipulation encadrée sur pack batterie haute tension ouvert, connecteurs orange et composants hybrides/électriques.",
+        chap3_title: "Schémas, Signaux & Diagnostic",
+        chap3_desc: "Lecture des formes d’onde, schémas de commande et mise en pratique des notions vues en cours.",
+        video_cta_enroll: "Réserver sa place à Témara",
+        sim_label: "Mode atelier :",
+        sim_isolated: "Consigné 0V",
+        safety_tag: "Protocole Critique · 400V à 800V DC",
+        safety_title: "La Sécurité Haute Tension avant toute intervention",
+        safety_desc: "Les câbles orange véhiculent des tensions mortelles. Chez Metavolt Maroc, chaque stagiaire maîtrise la procédure stricte de mise hors tension avant d’approcher un composant électrique.",
+        step1_title: "Isoler & Consigner",
+        step1_desc: "Balisage de la zone de travail, port des EPI isolants (gants classe 0 / 1000V, écran facial) et retrait méthodique du Service Plug (coupe-circuit batterie).",
+        step2_title: "Mesurer & Vérifier (VAT)",
+        step2_desc: "Attente de décharge des condensateurs de l’onduleur et Vérification d’Absence de Tension (VAT) à l’aide d’un multimètre certifié CAT III / CAT IV 1000V.",
+        step3_title: "Intervenir & Contrôler",
+        step3_desc: "Diagnostic avec outillage isolé, contrôle de la résistance d’isolement au mégohmmètre avant remise sous tension et validation sans défaut DTC.",
+        term_tag: "Pédagogie Adaptée au Terrain",
+        term_title: "Explication claire + Terminologie Trilingue",
+        term_desc: "Nous expliquons la physique et la pratique de manière accessible tout en vous familiarisant avec les termes exacts affichés sur les valises de diagnostic et schémas constructeurs.",
+        term_c1: "Assemblage de cellules et modules lithium-ion fournissant l’énergie de traction (400V–800V).",
+        term_c2: "Convertit le courant continu de la batterie en courant alternatif triphasé pour piloter le moteur.",
+        term_c3: "Transforme le courant alternatif du réseau domestique ou borne AC en courant continu pour la batterie.",
+        term_c4: "Surveille chaque cellule (tension, température), calcule le SOC/SOH et gère l’équilibrage.",
+        prog_tag: "Curriculum Complet · 07 Modules Structurés",
+        prog_title: "Programme de Formation Metavolt Maroc",
+        prog_desc: "Un cursus progressif alliant théorie appliquée et pratique en atelier sur l’intégralité de la chaîne de traction électrique et hybride.",
+        filter_all: "Tous les modules (07)",
+        filter_core: "Sécurité & Architecture (01–02)",
+        filter_power: "Batterie, Charge & Moteur (03–05)",
+        filter_diag: "Thermique & Diagnostic (06–07)",
+        tracks_tag: "Progression Pédagogique",
+        tracks_title: "Deux Niveaux Complémentaires (Théorique & Pratique)",
+        tracks_desc: "Un parcours structuré pour bâtir des bases solides avant de passer aux tests approfondis sur véhicules et composants réels à Témara.",
+        lvl1_badge: "Niveau 1 · Prérequis Obligatoire",
+        lvl1_schedule: "4 Dimanches · 14h30 – 17h30",
+        lvl1_title: "Fondamentaux EV & Hybride (4 Séances Intensives)",
+        lvl1_desc: "Conçu pour maîtriser les lois électriques appliquées, la sécurité haute tension et le fonctionnement global des systèmes avant toute intervention avancée.",
+        lvl1_s1: "Bases des batteries haute tension & règles de sécurité / consignation.",
+        lvl1_s2: "Architecture comparée : Onduleurs véhicules électriques (BEV) vs Hybrides (HEV/PHEV).",
+        lvl1_s3: "Électricité triphasée appliquée, moteurs synchrones/asynchrones et capteur Resolver.",
+        lvl1_s4: "Initiation au diagnostic : lecture DTC, Live Data et contrôle d’isolement.",
+        lvl1_cta: "Réserver ma place au Niveau 1",
+        lvl2_badge: "Niveau 2 · Pratique Atelier Témara",
+        lvl2_schedule: "Pratique & Études de Cas Réels",
+        lvl2_title: "Diagnostic Avancé & Pratique sur Véhicules à Témara",
+        lvl2_desc: "Destiné aux techniciens ayant validé le Niveau 1. Plongez dans l’analyse approfondie des packs batteries, de l’électronique de puissance et des pannes complexes.",
+        lvl2_p1: "Analyse approfondie des données BMS, déséquilibre de cellules et diagnostic SOH.",
+        lvl2_p2: "Tests pratiques au mégohmmètre et à l’oscilloscope (signaux IGBT, Resolver, bus CAN).",
+        lvl2_p3: "Diagnostic des défauts de charge AC/DC (OBC, pilote CP/PP, contacteurs HV).",
+        lvl2_p4: "Résolution de pannes réelles sur schémas constructeurs et mise en situation atelier.",
+        lvl2_cta: "Demander le programme Niveau 2",
+        aud_tag: "À Qui S’adresse Cette Formation ?",
+        aud_title: "Préparez votre atelier à la transition électrique",
+        aud1_title: "Mécaniciens & Propriétaires d’Ateliers",
+        aud1_desc: "Développez une nouvelle activité à forte valeur ajoutée dans votre garage et intervenez en toute sécurité sur le parc hybride et électrique en pleine croissance.",
+        aud2_title: "Électriciens & Diagnostiqueurs Auto",
+        aud2_desc: "Passez du 12V/24V traditionnel aux architectures 400V–800V et maîtrisez l’interprétation des paramètres BMS, onduleurs et réseaux multiplexés EV.",
+        aud3_title: "Étudiants & Jeunes Diplômés",
+        aud3_desc: "Acquérez des compétences pratiques immédiatement recherchées par les concessions automobiles, centres de maintenance et flottes électriques.",
+        faq_title: "Questions Fréquentes",
+        contact_tag: "Inscriptions Ouvertes · Metavolt Maroc",
+        contact_title: "Rejoignez la prochaine session à Témara",
+        contact_desc: "Contactez-nous directement sur WhatsApp ou remplissez la fiche de pré-inscription pour réserver votre place au centre de formation Metavolt Maroc.",
+        contact_wa_label: "WhatsApp & Téléphone Direct (Cliquez pour écrire)",
+        contact_loc_label: "Adresse du Centre Metavolt Maroc",
+        contact_loc_val: "Av Hassan 1, près de la Gare de Témara (Fin de Av Mohammed 5), Témara",
+        contact_map_btn: "Voir l’itinéraire sur Google Maps",
+        contact_cert_label: "Excellence Pédagogique",
+        contact_cert_val: "Number One en formation hybride & électrique (Théorique & Pratique)",
+        form_name_lbl: "Nom & Prénom *",
+        form_phone_lbl: "Téléphone / WhatsApp *",
+        form_city_lbl: "Ville *",
+        form_profile_lbl: "Votre Profil *",
+        form_level_lbl: "Parcours Souhaité *",
+        form_submit: "Générer ma demande d’inscription",
+        fb_title: "Votre fiche de pré-inscription est prête !",
+        fb_wa_btn: "Envoyer directement via WhatsApp",
+        fb_copy_btn: "Copier le message",
+        footer_tagline: "Number One au formation hybride et electrique théorique et pratique",
+        footer_address: "Av Hassan 1, près de Gare Témara (Fin de Av Mohammed 5) · WhatsApp : 06 36 37 84 94",
+        footer_rights: "Tous droits réservés."
+      },
+      ar: {
+        brand_sub: "تمارة · أكاديمية السيارات الكهربائية والهجينة",
+        nav_safety: "السلامة عالية الجهد",
+        nav_video: "لمحة فيديو",
+        nav_program: "البرنامج (7 محاور)",
+        nav_tracks: "المسارات والمستويات",
+        nav_audience: "الفئة المستهدفة",
+        nav_contact_link: "العنوان والتواصل",
+        nav_faq: "الأسئلة الشائعة",
+        nav_cta: "التسجيل / واتساب",
+        hero_badge: "الأول في التكوين النظري والتطبيقي للسيارات الهجينة والكهربائية",
+        hero_title: "Metavolt Maroc : أتقن تشخيص وصيانة السيارات الكهربائية والهجينة باحترافية",
+        hero_subtitle: "تقع أكاديمية Metavolt Maroc في تمارة (شارع الحسن الأول، قرب محطة القطار تمارة)، وتُكوّن التقنيين والميكانيكيين وأصحاب الورشات في تقنيات الجهد العالي (400V–800V): السلامة والعزل، معمارية EV/HEV، البطاريات ونظام BMS، العواكس والتشخيص التطبيقي في الورشة.",
+        hero_location: "شارع الحسن الأول، قرب محطة القطار تمارة (نهاية شارع محمد الخامس)، تمارة",
+        hero_btn_program: "اكتشف محاور البرنامج",
+        hero_btn_video: "شاهد الفيديو",
+        hero_btn_whatsapp: "واتساب · 06 36 37 84 94",
+        stat_1_val: "نظري + تطبيقي",
+        stat_1_label: "ورشة التكوين بتمارة",
+        stat_2_label: "منهج متكامل EV/HEV",
+        stat_3_label: "سلامة الجهد العالي",
+        video_tag: "معاينة نظرية وتطبيقية · 00:36",
+        video_title: "لمحة فيديو عن التكوين",
+        video_desc: "اكتشف حصص الشرح على السبورة التفاعلية (نظام BMS، المخططات، والإشارات) والتطبيق العملي في الورشة على حزم البطاريات عالية الجهد المفتوحة والكابلات البرتقالية ومكونات السيارات الهجينة والكهربائية.",
+        video_overlay_sub: "حصة نظرية حول المخططات وBMS وتطبيق عملي في الورشة على بطارية HV ومكونات EV/الهجين (00:36).",
+        video_src_default: "المصدر: video_1.mov (المجلد المحلي)",
+        video_pick_btn: "اختيار ملف فيديو من الجهاز",
+        video_chapters_title: "محطات رئيسية في الفيديو",
+        video_chapters_desc: "اضغط على أي محطة للانتقال مباشرة إلى المقطع الموافق داخل الفيديو:",
+        chap1_title: "حصة نظرية على السبورة",
+        chap1_desc: "شرح مفصل على السبورة: معمارية BMS، المخططات الكهربائية، الإشارات وآلية العمل.",
+        chap2_title: "تطبيق عملي · بطارية HV والكابلات البرتقالية",
+        chap2_desc: "فحص ومعاينة تطبيقية في الورشة على حزمة بطارية جهد عالٍ مفتوحة، الموصلات البرتقالية ومكونات الهجين والكهرباء.",
+        chap3_title: "المخططات والإشارات والتشخيص",
+        chap3_desc: "قراءة الإشارات والمخططات وربط الجانب النظري بالتطبيق العملي داخل الورشة.",
+        video_cta_enroll: "احجز مقعدك في تمارة",
+        sim_label: "وضع المحاكاة:",
+        sim_isolated: "معزول 0V",
+        safety_tag: "بروتوكول إلزامي · من 400V إلى 800V",
+        safety_title: "السلامة الكهربائية أولاً قبل أي تدخل في السيارة",
+        safety_desc: "تحمل الكابلات البرتقالية تيارات وجهوداً عالية الخطورة. في Metavolt Maroc، يتقن كل متدرب البروتوكول الصارم لفصل الجهد العالي والتحقق من انعدامه قبل لمس أي مكون.",
+        step1_title: "العزل وتأمين المحيط",
+        step1_desc: "تأمين منطقة العمل، ارتداء معدات الحماية الشخصية المعزولة (قفازات 1000V وواقي الوجه) وفصل قاطع الخدمة (Service Plug) وفق التسلسل المعتمد.",
+        step2_title: "القياس والتحقق (VAT)",
+        step2_desc: "انتظار تفريغ مكثفات العاكس والتحقق من انعدام الجهد (VAT) باستخدام جهاز قياس معتمد بمعيار CAT III / CAT IV 1000V.",
+        step3_title: "التدخل والفحص النهائي",
+        step3_desc: "إجراء التشخيص بأدوات معزولة، وقياس مقاومة العزل بجهاز Megohmmeter قبل إعادة التغذية والتأكد من خلو المنظومة من رموز الأعطال.",
+        term_tag: "منهجية تطبيقية تناسب الورشة",
+        term_title: "شرح مبسط وواضح + المصطلحات التقنية الثلاثية",
+        term_desc: "نجمع بين الشرح العملي المفهوم وإتقان المصطلحات التقنية الدقيقة بالفرنسية والإنجليزية كما تظهر تماماً على أجهزة الفحص والمخططات الكهربائية.",
+        term_c1: "تجميعة خلايا ووحدات الليثيوم-أيون التي تزوّد منظومة الجر بالطاقة (400V–800V).",
+        term_c2: "يحوّل التيار المستمر القادم من البطارية إلى تيار متردد ثلاثي الأطوار لتشغيل المحرك.",
+        term_c3: "يحوّل التيار المتردد من الشبكة المنزلية أو شاحن AC إلى تيار مستمر لشحن البطارية.",
+        term_c4: "يراقب جهد وحرارة كل خلية، ويحسب نسبة الشحن SOC وصحة البطارية SOH والتوازن.",
+        prog_tag: "منهج تدريبي متكامل · 07 محاور أساسية",
+        prog_title: "البرنامج التكويني لأكاديمية Metavolt Maroc",
+        prog_desc: "برنامج متدرّج يجمع بين التأطير النظري والتطبيق العملي في الورشة على كافة مكونات السيارات الكهربائية والهجينة.",
+        filter_all: "جميع المحاور (07)",
+        filter_core: "السلامة والمعمارية (01–02)",
+        filter_power: "البطارية والشحن والمحرك (03–05)",
+        filter_diag: "التبريد والتشخيص (06–07)",
+        tracks_tag: "التدرج الأكاديمي والتطبيقي",
+        tracks_title: "مستويان متكاملان (نظري وتطبيقي)",
+        tracks_desc: "مسار تكويني مدروس يبني لديك الأسس الهندسية والوقائية المتينة قبل الانتقال إلى الفحوصات التطبيقية على السيارات الحقيقية بتمارة.",
+        lvl1_badge: "المستوى 1 · بوابة إلزامية",
+        lvl1_schedule: "4 حصص يوم الأحد · 14:30 – 17:30",
+        lvl1_title: "أساسيات السيارات الكهربائية والهجينة (4 حصص مكثفة)",
+        lvl1_desc: "مصمم لفهم القوانين الكهربائية التطبيقية، وإجراءات السلامة، والبنية العامة للأنظمة قبل الانتقال إلى التدخلات المتقدمة.",
+        lvl1_s1: "أسس البطاريات عالية الجهد وقواعد السلامة وإجراءات العزل.",
+        lvl1_s2: "مقارنة معمارية العواكس (Inverters) بين السيارات الكهربائية BEV والهجينة HEV/PHEV.",
+        lvl1_s3: "الكهرباء ثلاثية الأطوار التطبيقية، المحركات الكهربائية وحساس الموضع Resolver.",
+        lvl1_s4: "مدخل إلى التشخيص: قراءة رموز الأعطال DTC وتحليل القيم الحية وفحص العزل.",
+        lvl1_cta: "احجز مقعدك في المستوى الأول",
+        lvl2_badge: "المستوى 2 · تطبيق عملي بتمارة",
+        lvl2_schedule: "تطبيق عملي وحالات أعطال واقعية",
+        lvl2_title: "التشخيص المتقدم والتطبيق العملي بمركز تمارة",
+        lvl2_desc: "موجه للمتدربين الذين اجتازوا المستوى الأول. يتعمق في تحليل بيانات البطاريات، إلكترونيات القدرة، وحل الأعطال المعقدة في الورشة.",
+        lvl2_p1: "تحليل معمّق لبيانات نظام BMS، تفاوت جهد الخلايا، وتقييم حالة الصحة SOH.",
+        lvl2_p2: "فحوصات تطبيقية بجهاز Megohmmeter وراسم الإشارة Oscilloscope (إشارات IGBT وResolver).",
+        lvl2_p3: "تشخيص أعطال الشحن AC/DC (الشاحن المدمج OBC، إشارات CP/PP، ومرحلات الجهد العالي).",
+        lvl2_p4: "تتبع أعطال واقعية انطلاقاً من المخططات الكهربائية للمصنعين داخل الورشة.",
+        lvl2_cta: "اطلب برنامج المستوى الثاني",
+        aud_tag: "لمن هذا التكوين؟",
+        aud_title: "جهّز ورشتك ومهاراتك لمستقبل السيارات الكهربائية",
+        aud1_title: "الميكانيكيون وأصحاب الورشات",
+        aud1_desc: "أضف خدمة عالية القيمة إلى ورشتك وتدخل بأمان وثقة في صيانة السيارات الهجينة والكهربائية المتزايدة في السوق.",
+        aud2_title: "كهربائيو السيارات وتقنيو التشخيص",
+        aud2_desc: "انتقل من أنظمة 12V/24V التقليدية إلى أنظمة 400V–800V وأتقن قراءة وتحليل معطيات BMS والعواكس والشبكات الرقمية.",
+        aud3_title: "الطلبة والخريجون الجدد",
+        aud3_desc: "اكتسب مهارات تطبيقية مطلوبة بشدة لدى وكلاء السيارات ومراكز الصيانة الحديثة وأساطيل النقل الكهربائي.",
+        faq_title: "الأسئلة الشائعة",
+        contact_tag: "التسجيل مفتوح · Metavolt Maroc",
+        contact_title: "انضم إلى الدورة القادمة بتمارة",
+        contact_desc: "تواصل معنا مباشرة عبر واتساب أو املأ استمارة التسجيل الأولي لحجز مقعدك في مركز التكوين Metavolt Maroc بتمارة.",
+        contact_wa_label: "واتساب والهاتف المباشر (اضغط للمراسلة)",
+        contact_loc_label: "عنوان مركز Metavolt Maroc",
+        contact_loc_val: "شارع الحسن الأول، قرب محطة القطار تمارة (نهاية شارع محمد الخامس)، تمارة",
+        contact_map_btn: "عرض الموقع على خرائط Google Maps",
+        contact_cert_label: "الريادة في التكوين",
+        contact_cert_val: "الأول في التكوين النظري والتطبيقي للسيارات الهجينة والكهربائية",
+        form_name_lbl: "الاسم الكامل *",
+        form_phone_lbl: "رقم الهاتف / واتساب *",
+        form_city_lbl: "المدينة *",
+        form_profile_lbl: "الصفة المهنية *",
+        form_level_lbl: "المستوى المطلوب *",
+        form_submit: "إنشاء طلب التسجيل",
+        fb_title: "تم تجهيز بطاقة التسجيل الخاصة بك بنجاح!",
+        fb_wa_btn: "إرسال مباشر عبر واتساب",
+        fb_copy_btn: "نسخ نص الطلب",
+        footer_tagline: "الأول في التكوين النظري والتطبيقي للسيارات الهجينة والكهربائية",
+        footer_address: "شارع الحسن الأول، قرب محطة القطار تمارة (نهاية شارع محمد الخامس) · واتساب: 06 36 37 84 94",
+        footer_rights: "جميع الحقوق محفوظة."
+      }
+    };
+
+    // Données des 7 Modules (Bilingue FR / AR)
+    const modulesData = [
+      {
+        num: "01",
+        category: "core",
+        tags: ["HV Safety", "PPE", "Service Plug", "VAT"],
+        fr: {
+          title: "Sécurité Électrique & Consignation Haute Tension",
+          summary: "Maîtriser les risques électriques (400V–800V) et appliquer le protocole de consignation avant toute intervention.",
+          points: [
+            "Grandeurs électriques appliquées (tension, courant, résistance) et effets physiologiques du courant continu haute tension.",
+            "Sélection et vérification des Équipements de Protection Individuelle (EPI / PPE : gants isolants 1000V, écran facial, tapis isolant).",
+            "Procédure complète de consignation : retrait du Service Plug, attente de décharge et Vérification d’Absence de Tension (VAT)."
+          ]
+        },
+        ar: {
+          title: "الوقاية الكهربائية وإجراءات العزل عالي الجهد",
+          summary: "فهم مخاطر الجهد العالي (400V–800V) وتطبيق بروتوكول الفصل والتأمين قبل أي تدخل.",
+          points: [
+            "مبادئ الكهرباء التطبيقية (الجهد، التيار، المقاومة) وتأثير التيار المستمر عالي الجهد على جسم الإنسان.",
+            "فحص واستخدام معدات الحماية الشخصية (القفازات العازلة 1000V، واقي الوجه، والأدوات المعزولة).",
+            "بروتوكول العزل المنهجي: فصل قاطع الخدمة (Service Plug) واختبار انعدام الجهد (VAT)."
+          ]
+        }
+      },
+      {
+        num: "02",
+        category: "core",
+        tags: ["HEV", "PHEV", "BEV", "HV Junction Box"],
+        fr: {
+          title: "Architecture des Véhicules Électriques & Hybrides",
+          summary: "Identifier les différentes chaînes de traction et localiser les organes haute tension.",
+          points: [
+            "Comparaison technique et fonctionnelle entre Hybride (HEV), Hybride Rechargeable (PHEV) et 100% Électrique (BEV).",
+            "Cheminement des câbles orange haute tension, boîtier de distribution (HV Junction Box) et contacteurs principaux.",
+            "Boucle d’interverrouillage haute tension (HVIL - High Voltage Interlock Loop) et sécurité passive."
+          ]
+        },
+        ar: {
+          title: "معمارية المركبات الكهربائية والهجينة",
+          summary: "التمييز بين أنظمة الدفع المختلفة وتحديد مواقع المكونات عالية الجهد ومساراتها.",
+          points: [
+            "الفروق الهندسية والتشغيلية بين الهجين الكامل (HEV)، الهجين القابل للشحن (PHEV)، والكهربائي الخالص (BEV).",
+            "تتبع مسارات الكابلات البرتقالية، صندوق توزيع الجهد العالي (HV Junction Box)، والمرحلات الرئيسية.",
+            "فهم دائرة الأمان الحلقية (HVIL) وآليات الفصل التلقائي عند الحوادث."
+          ]
+        }
+      },
+      {
+        num: "03",
+        category: "power",
+        tags: ["HV Battery", "BMS", "SOC / SOH", "Cell Balancing"],
+        fr: {
+          title: "Packs Batteries & Système de Gestion (BMS)",
+          summary: "Comprendre la structure interne d’une batterie lithium-ion et analyser ses paramètres de santé.",
+          points: [
+            "Architecture modulaire : de la cellule élémentaire (Cell) au module (Module) jusqu’au pack complet (Battery Pack).",
+            "Rôle du BMS (Battery Management System) : surveillance des tensions individuelles, capteurs de température et capteur de courant.",
+            "Interprétation de l’état de charge (SOC), de l’état de santé (SOH) et principes d’équilibrage des cellules (Cell Balancing)."
+          ]
+        },
+        ar: {
+          title: "حزم البطاريات ونظام الإدارة الذكي (BMS)",
+          summary: "فهم البنية الداخلية لبطاريات الليثيوم وتحليل مؤشرات الأداء والصحة.",
+          points: [
+            "التسلسل الهندسي للبطارية: من الخلية (Cell) إلى الوحدة (Module) ثم الحزمة الكاملة (Battery Pack).",
+            "وظائف نظام إدارة البطارية (BMS): مراقبة جهد كل خلية، حساسات الحرارة، وحساس التيار.",
+            "قراءة وتحليل حالة الشحن (SOC) وحالة الصحة (SOH) وآليات موازنة الخلايا (Cell Balancing)."
+          ]
+        }
+      },
+      {
+        num: "04",
+        category: "power",
+        tags: ["AC / DC Charging", "OBC", "Type 2", "CCS / CHAdeMO"],
+        fr: {
+          title: "Systèmes de Recharge & Chargeurs Embarqués",
+          summary: "Diagnostiquer la chaîne de recharge lente en courant alternatif (AC) et rapide en courant continu (DC).",
+          points: [
+            "Différences entre charge AC (monophasée/triphasée) et charge rapide DC directe sur la batterie haute tension.",
+            "Fonctionnement du chargeur embarqué (OBC - On-Board Charger) et dialogue de communication (signaux CP et PP).",
+            "Contrôle des prises standards (Type 2, CCS Combo, CHAdeMO) et diagnostic des défauts d’initialisation de charge."
+          ]
+        },
+        ar: {
+          title: "منظومات الشحن والمحولات المدمجة (OBC)",
+          summary: "فحص دوائر الشحن البطيء بالتيار المتردد AC والسريع بالتيار المستمر DC.",
+          points: [
+            "الفرق التقني بين الشحن بالتيار المتردد (AC) والشحن السريع المباشر بالتيار المستمر (DC).",
+            "آلية عمل الشاحن المدمج (OBC) وبروتوكول الاتصال بين محطة الشحن والسيارة (إشارات CP وPP).",
+            "فحص مقابس الشحن القياسية (Type 2، CCS، CHAdeMO) وتشخيص أعطال عدم بدء الشحن."
+          ]
+        }
+      },
+      {
+        num: "05",
+        category: "power",
+        tags: ["Inverter", "IGBT / SiC", "Stator / Rotor", "Resolver"],
+        fr: {
+          title: "Électronique de Puissance & Moteurs Électriques",
+          summary: "Maîtriser la conversion d’énergie dans l’onduleur et le pilotage du moteur électrique.",
+          points: [
+            "Principe de l’onduleur (Inverter) et commutation des transistors de puissance (IGBT / MOSFET SiC) pour générer un courant triphasé.",
+            "Constitution du moteur électrique : stator triphasé, rotor à aimants permanents et phase de freinage régénératif.",
+            "Contrôle du capteur de position angulaire (Resolver) et des sondes de température internes du moteur."
+          ]
+        },
+        ar: {
+          title: "إلكترونيات القدرة والمحركات الكهربائية",
+          summary: "استيعاب آلية تحويل الطاقة داخل العاكس وطريقة التحكم في المحرك الكهربائي.",
+          points: [
+            "مبدأ عمل العاكس (Inverter) وترانزستورات القدرة (IGBT) في تحويل التيار المستمر إلى تيار متردد ثلاثي الأطوار.",
+            "مكونات المحرك الكهربائي: العضو الثابت (Stator) والدوار (Rotor) وآلية الكبح الاسترجاعي.",
+            "طريقة فحص حساس الموضع الزاوي (Resolver) وحساسات الحرارة الداخلية للمحرك."
+          ]
+        }
+      },
+      {
+        num: "06",
+        category: "diag",
+        tags: ["DC-DC Converter", "12V System", "PTC / Heat Pump", "VCU"],
+        fr: {
+          title: "Circuits Auxiliaires & Gestion Thermique",
+          summary: "Comprendre l’alimentation basse tension 12V et le refroidissement critique de la batterie haute tension.",
+          points: [
+            "Rôle du convertisseur DC-DC (remplaçant l’alternateur) pour recharger la batterie 12V et alimenter les calculateurs.",
+            "Compresseur de climatisation haute tension, chauffage résistif PTC et pompe à chaleur (Heat Pump).",
+            "Gestion thermique de la batterie HV (refroidissement liquide / réfrigérant) pilotée par le calculateur VCU."
+          ]
+        },
+        ar: {
+          title: "الدوائر المساعدة والإدارة الحرارية",
+          summary: "فهم تغذية منظومة 12V وأنظمة التكييف والتبريد الحيوية للبطارية والمحول.",
+          points: [
+            "دور محوّل DC-DC كبديل للدينامو في شحن بطارية 12V وتغذية الحواسيب والأنظمة المساعدة.",
+            "ضاغط التكييف الكهربائي عالي الجهد، السخانات الكهربائية (PTC)، والمضخة الحرارية (Heat Pump).",
+            "نظام الإدارة الحرارية للبطارية (التبريد السائل) ودور وحدة التحكم المركزية (VCU)."
+          ]
+        }
+      },
+      {
+        num: "07",
+        category: "diag",
+        tags: ["DTC", "Live Data", "Isolation", "Wiring Diagrams"],
+        fr: {
+          title: "Méthodologie de Diagnostic & Lecture de Schémas",
+          summary: "Appliquer une démarche logique de recherche de panne sans remplacement aléatoire de pièces.",
+          points: [
+            "Lecture et interprétation des codes défauts (DTC) et analyse croisée des paramètres en temps réel (Live Data).",
+            "Mesure de la résistance d’isolement haute tension et localisation d’un défaut de masse.",
+            "Lecture des schémas électriques constructeurs et stratégie de diagnostic étape par étape."
+          ]
+        },
+        ar: {
+          title: "منهجية التشخيص وقراءة المخططات الكهربائية",
+          summary: "تطبيق خطوات علمية لتتبع الأعطال بدقة دون استبدال عشوائي للقطع.",
+          points: [
+            "قراءة وتفسير رموز الأعطال (DTC) وتحليل القيم الحية (Live Data) على جهاز الفحص.",
+            "قياس مقاومة العزل (Insulation Resistance) وتحديد مصدر تسرب الجهد بدقة.",
+            "قراءة المخططات الكهربائية للمصنّعين وبناء خطة تشخيص منطقية خطوة بخطوة."
+          ]
+        }
+      }
+    ];
+
+    // Données FAQ (Bilingue FR / AR)
+    const faqData = [
+      {
+        fr: {
+          q: "Faut-il déjà avoir de l’expérience sur les voitures électriques pour s’inscrire ?",
+          a: "Non. Le Niveau 1 (Fondamental) est spécialement conçu pour accompagner les mécaniciens, électriciens auto et étudiants depuis les bases électriques jusqu’aux architectures EV et hybrides."
+        },
+        ar: {
+          q: "هل يشترط امتلاك خبرة سابقة في السيارات الكهربائية للتسجيل؟",
+          a: "لا، المستوى الأول (التأسيسي) مصمم خصيصاً لمرافقة الميكانيكيين وكهربائيي السيارات والطلبة بدءاً من الأسس الكهربائية وصولاً إلى معمارية السيارات الكهربائية والهجينة."
+        }
+      },
+      {
+        fr: {
+          q: "En quelle langue se déroule la formation chez meta volt ?",
+          a: "Les explications sont données de manière claire et accessible (en arabe dialectal / français selon le groupe), tout en maîtrisant systématiquement les termes techniques en français et en anglais utilisés sur les valises de diagnostic."
+        },
+        ar: {
+          q: "بأي لغة يتم تقديم الشرح خلال التكوين؟",
+          a: "يتم الشرح بأسلوب واضح ومبسط يجمع بين العربية والمصطلحات التقنية بالفرنسية والإنجليزية كما تظهر تماماً على أجهزة التشخيص والمخططات."
+        }
+      },
+      {
+        fr: {
+          q: "Pourquoi le Niveau 1 est-il un prérequis avant le Niveau 2 ?",
+          a: "La sécurité haute tension (400V–800V) ne tolère aucune approximation. Le Niveau 1 garantit que chaque participant maîtrise la consignation, la lecture de schémas et le fonctionnement des composants avant de manipuler en atelier avancé."
+        },
+        ar: {
+          q: "لماذا يُعد المستوى الأول شرطاً أساسياً قبل المستوى الثاني؟",
+          a: "التعامل مع الجهد العالي (400V–800V) يتطلب التزاماً صارماً بقواعد السلامة. يضمن المستوى الأول إتقان إجراءات العزل وفهم المكونات قبل الانتقال إلى الفحوصات المتقدمة."
+        }
+      },
+      {
+        fr: {
+          q: "Reçoit-on une attestation à la fin de la formation ?",
+          a: "Oui, chaque participant ayant suivi et validé le parcours reçoit une attestation de formation technique délivrée par l’académie meta volt."
+        },
+        ar: {
+          q: "هل يحصل المتدرب على شهادة في نهاية التكوين؟",
+          a: "نعم، يحصل كل متدرب أتمّ البرنامج التدريبي على شهادة تكوين تقني صادرة عن أكاديمية meta volt."
+        }
+      }
+    ];
+
+    // Rendu des 7 Modules
+    function renderModules() {
+      const container = document.getElementById('modules-container');
+      const filtered = currentFilter === 'all'
+        ? modulesData
+        : modulesData.filter(m => m.category === currentFilter);
+
+      container.innerHTML = filtered.map((mod, idx) => {
+        const content = mod[currentLang];
+        const isOpen = openModuleIndex === idx;
+        const tagsHtml = mod.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md bg-obsidian border border-slate-700/80 text-[11px] font-mono text-electricCyan">${t}</span>`).join('');
+
+        return `
+          <div class="bg-cardDark border ${isOpen ? 'border-hvOrange/70 shadow-lg shadow-hvOrange/10' : 'border-slate-800'} rounded-2xl overflow-hidden transition-all">
+            <button onclick="toggleModule(${idx})" class="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-start hover:bg-slate-800/40 transition">
+              <div class="flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl ${isOpen ? 'bg-hvOrange text-white' : 'bg-obsidian text-hvOrange border border-slate-700'} font-mono font-extrabold text-sm flex items-center justify-center shrink-0 transition">
+                  ${mod.num}
+                </span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-white">${content.title}</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-2">${tagsHtml}</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 ${isOpen ? 'rotate-180 text-hvOrange' : ''}"></i>
+            </button>
+
+            <div class="${isOpen ? 'block' : 'hidden'} px-5 sm:px-7 pb-6 pt-2 border-t border-slate-800/80 bg-obsidian/30">
+              <p class="text-sm text-slate-300 mb-4 font-medium">${content.summary}</p>
+              <ul class="space-y-2.5">
+                ${content.points.map(pt => `
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-400">
+                    <i class="fa-solid fa-bolt text-hvOrange mt-1 text-xs shrink-0"></i>
+                    <span>${pt}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleModule(idx) {
+      openModuleIndex = openModuleIndex === idx ? -1 : idx;
+      renderModules();
+    }
+
+    function filterModules(cat) {
+      currentFilter = cat;
+      openModuleIndex = 0;
+
+      // Mise à jour visuelle des boutons de filtre
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.classList.remove('bg-slateDark', 'border', 'border-slate-700', 'text-slate-300');
+          btn.classList.add('bg-hvOrange', 'text-white');
+        } else {
+          btn.classList.add('bg-slateDark', 'border', 'border-slate-700', 'text-slate-300');
+          btn.classList.remove('bg-hvOrange', 'text-white');
+        }
+      });
+
+      renderModules();
+    }
+
+    // Rendu FAQ
+    function renderFAQ() {
+      const container = document.getElementById('faq-container');
+      container.innerHTML = faqData.map((item, idx) => {
+        const content = item[currentLang];
+        return `
+          <details class="group bg-cardDark border border-slate-800 open:border-electricCyan/50 rounded-2xl p-5 sm:p-6 transition-all" ${idx === 0 ? 'open' : ''}>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-white text-sm sm:text-base">
+              <span>${content.q}</span>
+              <span class="w-8 h-8 rounded-lg bg-obsidian border border-slate-700 flex items-center justify-center text-electricCyan shrink-0 group-open:rotate-45 transition-transform">
+                <i class="fa-solid fa-plus text-xs"></i>
+              </span>
+            </summary>
+            <p class="mt-4 pt-3 border-t border-slate-800/80 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              ${content.a}
+            </p>
+          </details>
+        `;
+      }).join('');
+    }
+
+    // Basculement de langue FR <-> AR avec direction LTR / RTL
+    function setLanguage(lang) {
+      currentLang = lang;
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', lang);
+      htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      // Style des boutons FR / AR
+      const btnFr = document.getElementById('btn-lang-fr');
+      const btnAr = document.getElementById('btn-lang-ar');
+      if (lang === 'fr') {
+        btnFr.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-hvOrange text-white shadow";
+        btnAr.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white";
+      } else {
+        btnAr.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-hvOrange text-white shadow";
+        btnFr.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white";
+      }
+
+      // Traduction de tous les éléments statiques annotés [data-i18n]
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      // Traduction des options du formulaire
+      const optTranslations = {
+        fr: {
+          opt_mech: "Mécanicien / Technicien Auto",
+          opt_owner: "Propriétaire de Garage / Atelier",
+          opt_elec: "Électricien Automobile",
+          opt_student: "Étudiant / Jeune Diplômé",
+          opt_lvl1: "Niveau 1 — Fondamental (4 Séances le Dimanche)",
+          opt_lvl2: "Niveau 2 — Diagnostic Avancé & Pratique Atelier",
+          opt_pack: "Pack Complet (Niveau 1 + Niveau 2)"
+        },
+        ar: {
+          opt_mech: "ميكانيكي / تقني سيارات",
+          opt_owner: "صاحب ورشة / كراج سيارات",
+          opt_elec: "كهربائي سيارات",
+          opt_student: "طالب / خريج جديد",
+          opt_lvl1: "المستوى 1 — التأسيسي (4 حصص يوم الأحد)",
+          opt_lvl2: "المستوى 2 — التشخيص المتقدم والتطبيق العملي",
+          opt_pack: "المسار الكامل (المستوى 1 + المستوى 2)"
+        }
+      };
+
+      Object.keys(optTranslations[lang]).forEach(optKey => {
+        const optEl = document.querySelector(`option[data-i18n="${optKey}"]`);
+        if (optEl) optEl.textContent = optTranslations[lang][optKey];
+      });
+
+      // Re-rendu dynamique des modules et FAQ
+      renderModules();
+      renderFAQ();
+    }
+
+    // Simulation interactive de la console Haute Tension dans le Hero
+    function setSimMode(mode) {
+      const voltageEl = document.getElementById('svg-voltage');
+      const tempEl = document.getElementById('svg-temp');
+      const socEl = document.getElementById('live-soc');
+      const sohEl = document.getElementById('live-soh');
+      const isoEl = document.getElementById('live-iso');
+
+      ['sim-bev', 'sim-hv800', 'sim-isolated'].forEach(id => {
+        const b = document.getElementById(id);
+        b.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition";
+      });
+
+      if (mode === 'bev') {
+        document.getElementById('sim-bev').className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-hvOrange text-white transition";
+        voltageEl.textContent = "398.4 V DC";
+        tempEl.textContent = "54 °C · OK";
+        socEl.textContent = "86%";
+        sohEl.textContent = "97.2%";
+        isoEl.textContent = "540 MΩ";
+      } else if (mode === 'hv800') {
+        document.getElementById('sim-hv800').className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-electricCyan text-obsidian transition";
+        voltageEl.textContent = "792.0 V DC";
+        tempEl.textContent = "48 °C · FAST";
+        socEl.textContent = "64%";
+        sohEl.textContent = "99.1%";
+        isoEl.textContent = "620 MΩ";
+      } else if (mode === 'isolated') {
+        document.getElementById('sim-isolated').className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-obsidian transition";
+        voltageEl.textContent = "000.0 V VAT";
+        tempEl.textContent = "SAFE · LOCK";
+        socEl.textContent = "OFF";
+        sohEl.textContent = "97.2%";
+        isoEl.textContent = "> 999 MΩ";
+      }
+    }
+
+    // Pré-sélection du niveau depuis les cartes Parcours
+    function selectLevelInForm(levelVal) {
+      const selectEl = document.getElementById('input-level');
+      for (let i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === levelVal) {
+          selectEl.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    // Menu mobile
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Contrôle vidéo : démarrage depuis l'overlay, saut vers un chapitre et chargement de fichier local
+    function startMetavoltVideo() {
+      const video = document.getElementById('metavolt-video-player');
+      const overlay = document.getElementById('video-start-overlay');
+      if (overlay) overlay.classList.add('hidden');
+      if (video) {
+        video.play().catch(err => console.warn('Video play:', err));
+      }
+    }
+
+    function seekVideoTo(seconds) {
+      const video = document.getElementById('metavolt-video-player');
+      const overlay = document.getElementById('video-start-overlay');
+      if (overlay) overlay.classList.add('hidden');
+      if (video) {
+        try {
+          if (video.readyState >= 1) {
+            video.currentTime = seconds;
+          } else {
+            video.addEventListener('loadedmetadata', function onMeta() {
+              video.currentTime = seconds;
+              video.removeEventListener('loadedmetadata', onMeta);
+            });
+          }
+          video.play().catch(err => console.warn('Video seek/play:', err));
+        } catch (err) {
+          console.error('Seek error:', err);
+        }
+      }
+    }
+
+    function handleLocalVideoFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const video = document.getElementById('metavolt-video-player');
+      const overlay = document.getElementById('video-start-overlay');
+      const labelEl = document.getElementById('video-source-label');
+      if (video) {
+        const objectUrl = URL.createObjectURL(file);
+        video.src = objectUrl;
+        video.load();
+        if (overlay) overlay.classList.add('hidden');
+        video.play().catch(err => console.warn('Local video play:', err));
+      }
+      if (labelEl) {
+        labelEl.textContent = (currentLang === 'fr' ? 'Fichier chargé : ' : 'الملف المحدد: ') + file.name;
+      }
+    }
+
+    // Gestion du formulaire de pré-inscription sans alert()
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value.trim();
+      const phone = document.getElementById('input-phone').value.trim();
+      const city = document.getElementById('input-city').value.trim();
+      const profile = document.getElementById('input-profile').value;
+      const level = document.getElementById('input-level').value;
+
+      const msg = currentLang === 'fr'
+        ? `Bonjour Metavolt Maroc (Témara),\nJe souhaite m'inscrire à la formation Véhicules Électriques & Hybrides :\n• Nom : ${name}\n• Téléphone : ${phone}\n• Ville : ${city}\n• Profil : ${profile}\n• Parcours : ${level}`
+        : `السلام عليكم أكاديمية Metavolt Maroc (تمارة)،\nأرغب في التسجيل في تكوين السيارات الكهربائية والهجينة:\n• الاسم الكامل: ${name}\n• الهاتف / واتساب: ${phone}\n• المدينة: ${city}\n• الصفة المهنية: ${profile}\n• المسار المطلوب: ${level}`;
+
+      document.getElementById('generated-message').textContent = msg;
+      const waNumber = "212636378494";
+      document.getElementById('whatsapp-direct-link').href = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('form-feedback').classList.remove('hidden');
+    }
+
+    // Copie du message généré via document.execCommand('copy')
+    function copyGeneratedMessage() {
+      const text = document.getElementById('generated-message').textContent;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        const btnText = document.getElementById('copy-btn-text');
+        const original = btnText.textContent;
+        btnText.textContent = currentLang === 'fr' ? 'Copié !' : 'تم النسخ!';
+        setTimeout(() => {
+          btnText.textContent = original;
+        }, 2000);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+      renderModules();
+      renderFAQ();
+
+      const video = document.getElementById('metavolt-video-player');
+      const overlay = document.getElementById('video-start-overlay');
+      if (video && overlay) {
+        video.addEventListener('play', () => overlay.classList.add('hidden'));
+      }
+    });
+  </script>
+</body>
+</html>
